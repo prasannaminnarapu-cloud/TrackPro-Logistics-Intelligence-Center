@@ -1,0 +1,865 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TrackPro Enterprise Logistics Intelligence and Delivery Management Platform">
+    <title>TrackPro | Logistics Intelligence Center</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Leaflet Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= LOGIN SCREEN ================= -->
+
+<div class="auth-wrapper" id="authWrapper">
+
+    <div class="auth-brand-panel">
+        <div class="auth-logo">
+            <i class="fa-solid fa-box-open"></i>
+            <span>TRACK<span>PRO</span></span>
+        </div>
+
+        <div class="auth-brand-content">
+            <span class="eyebrow">LOGISTICS INTELLIGENCE</span>
+            <h1>Moving Every<br>Delivery <span>Forward.</span></h1>
+            <p>A smarter way to manage shipments, monitor deliveries and optimize logistics operations.</p>
+
+            <div class="auth-features">
+                <div><i class="fa-solid fa-location-dot"></i> Shipment visibility</div>
+                <div><i class="fa-solid fa-route"></i> Intelligent route management</div>
+                <div><i class="fa-solid fa-chart-line"></i> Delivery performance insights</div>
+            </div>
+        </div>
+
+        <div class="auth-footer">TRACKPRO ENTERPRISE © 2026</div>
+    </div>
+
+    <div class="auth-form-panel">
+
+        <div class="auth-form-container" id="loginForm">
+
+            <div class="auth-mobile-logo">
+                <i class="fa-solid fa-box-open"></i> TRACKPRO
+            </div>
+
+            <span class="eyebrow">WELCOME BACK</span>
+            <h2>Sign in to your workspace</h2>
+            <p class="auth-subtitle">Enter your credentials to access your dashboard.</p>
+
+            <form id="loginFormElement">
+
+                <label for="loginEmail">Email Address</label>
+                <div class="input-with-icon">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" id="loginEmail" placeholder="admin@trackpro.com" required>
+                </div>
+
+                <label for="loginPassword">Password</label>
+                <div class="input-with-icon">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                    <i class="fa-regular fa-eye password-toggle" onclick="togglePassword('loginPassword', this)"></i>
+                </div>
+
+                <div class="auth-options">
+                    <label class="remember-label">
+                        <input type="checkbox" id="rememberMe"> Remember me
+                    </label>
+                    <a href="#" id="forgotPassword">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="auth-submit-btn">
+                    Sign In <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </form>
+
+            <div class="auth-switch">
+                Don't have an account?
+                <a href="#" onclick="showRegister(event)">Create account</a>
+            </div>
+
+            <div class="demo-credentials">
+                <i class="fa-solid fa-circle-info"></i>
+                Demo: admin@trackpro.com / Admin@123
+            </div>
+
+        </div>
+
+        <!-- Registration -->
+
+        <div class="auth-form-container hidden" id="registerForm">
+
+            <span class="eyebrow">GET STARTED</span>
+            <h2>Create your account</h2>
+            <p class="auth-subtitle">Join the TrackPro logistics workspace.</p>
+
+            <form id="registerFormElement">
+
+                <label for="registerName">Full Name</label>
+                <div class="input-with-icon">
+                    <i class="fa-regular fa-user"></i>
+                    <input type="text" id="registerName" placeholder="Enter your name" required>
+                </div>
+
+                <label for="registerEmail">Email Address</label>
+                <div class="input-with-icon">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" id="registerEmail" placeholder="Enter your email" required>
+                </div>
+
+                <label for="registerPassword">Password</label>
+                <div class="input-with-icon">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="registerPassword" placeholder="Create a password" minlength="6" required>
+                </div>
+
+                <button type="submit" class="auth-submit-btn">
+                    Create Account <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </form>
+
+            <div class="auth-switch">
+                Already have an account?
+                <a href="#" onclick="showLogin(event)">Sign in</a>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- ================= MAIN APPLICATION ================= -->
+
+<div class="app-layout hidden" id="appLayout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-box-open"></i>
+            </div>
+
+            <div class="brand-text">
+                <h2>TRACK<span>PRO</span></h2>
+                <small>LOGISTICS INTELLIGENCE</small>
+            </div>
+
+            <button class="sidebar-close" id="sidebarClose">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="sidebar-content">
+
+            <div class="nav-section">
+                <span class="nav-heading">WORKSPACE</span>
+
+                <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                    <i class="fa-solid fa-grid-2"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="#tracking" class="nav-link" data-page="tracking">
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                    <span>Track Package</span>
+                    <span class="nav-tag">LIVE</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <span class="nav-heading">OPERATIONS</span>
+
+                <a href="#packages" class="nav-link" data-page="packages">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    <span>Package Management</span>
+                </a>
+
+                <a href="#routes" class="nav-link" data-page="routes">
+                    <i class="fa-solid fa-route"></i>
+                    <span>Delivery Routes</span>
+                </a>
+
+                <a href="#couriers" class="nav-link" data-page="couriers">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    <span>Courier Management</span>
+                </a>
+
+                <a href="#timeline" class="nav-link" data-page="timeline">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span>Delivery Timeline</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <span class="nav-heading">MONITORING</span>
+
+                <a href="#notifications" class="nav-link" data-page="notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span>Notifications</span>
+                    <span class="notification-count">3</span>
+                </a>
+
+                <a href="#reports" class="nav-link" data-page="reports">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Reports & Analytics</span>
+                </a>
+            </div>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-help">
+                <div class="help-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <div>
+                    <strong>Need assistance?</strong>
+                    <small>We're here to help.</small>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </div>
+
+            <div class="sidebar-user">
+                <div class="user-avatar" id="sidebarAvatar">AD</div>
+
+                <div class="user-info">
+                    <strong id="sidebarUserName">Administrator</strong>
+                    <small>System Administrator</small>
+                </div>
+
+                <button id="logoutBtn" title="Logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="breadcrumb">
+                    <span>Workspace</span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                    <strong id="breadcrumbPage">Dashboard</strong>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    All systems operational
+                </div>
+
+                <button class="icon-btn theme-toggle" id="themeToggle" title="Toggle theme">
+                    <i class="fa-regular fa-moon"></i>
+                </button>
+
+                <button class="icon-btn top-notification" id="topNotificationBtn" title="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="top-notification-dot"></span>
+                </button>
+
+                <div class="topbar-user">
+                    <div class="user-avatar">AD</div>
+                    <div>
+                        <strong id="topbarUserName">Administrator</strong>
+                        <small>Admin</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+
+        <div class="page-container">
+
+            <!-- DASHBOARD -->
+
+            <section class="page-section active" id="dashboard">
+
+                <div class="page-header">
+                    <div>
+                        <span class="eyebrow">OVERVIEW</span>
+                        <h1>Dashboard</h1>
+                        <p>Monitor your logistics operations and delivery performance.</p>
+                    </div>
+
+                    <div class="header-actions">
+                        <button class="btn btn-outline" id="dashboardDate">
+                            <i class="fa-regular fa-calendar"></i>
+                            <span>Today</span>
+                        </button>
+
+                        <button class="btn btn-primary" id="addPackageBtn">
+                            <i class="fa-solid fa-plus"></i>
+                            New Shipment
+                        </button>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon amber">
+                                <i class="fa-solid fa-box"></i>
+                            </div>
+                            <span class="stat-trend positive">
+                                <i class="fa-solid fa-arrow-up"></i> 12.5%
+                            </span>
+                        </div>
+                        <p>Total Shipments</p>
+                        <h2 id="totalPackages">1,248</h2>
+                        <small>Across all delivery operations</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon blue">
+                                <i class="fa-solid fa-truck-fast"></i>
+                            </div>
+                            <span class="stat-trend positive">Active</span>
+                        </div>
+                        <p>In Transit</p>
+                        <h2 id="inTransitCount">186</h2>
+                        <small>Packages on the move</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon green">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <span class="stat-trend positive">
+                                <i class="fa-solid fa-arrow-up"></i> 8.2%
+                            </span>
+                        </div>
+                        <p>Delivered</p>
+                        <h2 id="deliveredCount">986</h2>
+                        <small>Successfully completed</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon red">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </div>
+                            <span class="stat-trend negative">Attention</span>
+                        </div>
+                        <p>Delayed Shipments</p>
+                        <h2 id="delayedCount">24</h2>
+                        <small>Require operational attention</small>
+                    </div>
+
+                </div>
+
+                <div class="dashboard-grid">
+
+                    <div class="content-card performance-card">
+                        <div class="card-header">
+                            <div>
+                                <h3>Delivery Performance</h3>
+                                <p>Shipment activity and delivery trends</p>
+                            </div>
+
+                            <select id="performanceFilter">
+                                <option value="7">Last 7 days</option>
+                                <option value="30">Last 30 days</option>
+                            </select>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="performanceChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="content-card distribution-card">
+                        <div class="card-header">
+                            <div>
+                                <h3>Shipment Distribution</h3>
+                                <p>Current shipment status</p>
+                            </div>
+                        </div>
+
+                        <div class="chart-container doughnut-container">
+                            <canvas id="shipmentChart"></canvas>
+                        </div>
+
+                        <div class="chart-legend" id="shipmentLegend"></div>
+                    </div>
+
+                </div>
+
+                <div class="content-card recent-card">
+
+                    <div class="card-header">
+                        <div>
+                            <h3>Recent Shipments</h3>
+                            <p>Latest package activity across your network</p>
+                        </div>
+
+                        <button class="text-btn" data-goto="packages">
+                            View all shipments <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>TRACKING ID</th>
+                                    <th>RECIPIENT</th>
+                                    <th>DESTINATION</th>
+                                    <th>STATUS</th>
+                                    <th>EST. DELIVERY</th>
+                                    <th>ACTION</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recentPackagesBody"></tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- TRACK PACKAGE -->
+
+            <section class="page-section" id="tracking">
+
+                <div class="page-header">
+                    <div>
+                        <span class="eyebrow">SHIPMENT VISIBILITY</span>
+                        <h1>Track Package</h1>
+                        <p>Get complete visibility into your shipment journey.</p>
+                    </div>
+                </div>
+
+                <div class="content-card tracking-search-card">
+                    <div class="tracking-search-content">
+                        <div class="tracking-search-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                        <h2>Where is your shipment?</h2>
+                        <p>Enter your tracking number to view its latest status.</p>
+
+                        <form id="trackingSearchForm" class="tracking-search-form">
+                            <input type="text" id="trackingSearchInput" placeholder="e.g. TRK-2026-001" required>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa-solid fa-magnifying-glass"></i> Track Shipment
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="trackingResult" class="tracking-result hidden"></div>
+
+                <div class="content-card tracking-empty">
+                    <i class="fa-solid fa-box-open"></i>
+                    <h3>Ready to track your shipment</h3>
+                    <p>Enter a valid tracking ID above to see delivery details.</p>
+                </div>
+
+            </section>
+
+
+            <!-- PACKAGE MANAGEMENT -->
+
+            <section class="page-section" id="packages">
+
+                <div class="page-header">
+                    <div>
+                        <span class="eyebrow">SHIPMENT OPERATIONS</span>
+                        <h1>Package Management</h1>
+                        <p>Create, manage and monitor all registered shipments.</p>
+                    </div>
+
+                    <button class="btn btn-primary" id="packageAddBtn">
+                        <i class="fa-solid fa-plus"></i> Add Package
+                    </button>
+                </div>
+
+                <div class="mini-stats-grid" id="packageMiniStats"></div>
+
+                <div class="content-card">
+
+                    <div class="table-toolbar">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="packageSearch" placeholder="Search tracking ID or recipient...">
+                        </div>
+
+                        <select id="packageStatusFilter">
+                            <option value="all">All statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="in-transit">In Transit</option>
+                            <option value="out-for-delivery">Out for Delivery</option>
+                            <option value="delivered">Delivered</option>
+                            <option value="failed">Failed</option>
+                        </select>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>TRACKING ID</th>
+                                    <th>RECIPIENT</th>
+                                    <th>ORIGIN</th>
+                                    <th>DESTINATION</th>
+                                    <th>STATUS</th>
+                                    <th>DELIVERY DATE</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="packagesTableBody"></tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- DELIVERY ROUTES - ENHANCED -->
+
+            <section class="page-section" id="routes">
+
+                <div class="page-header">
+                    <div>
+                        <span class="eyebrow">NETWORK OPTIMIZATION</span>
+                        <h1>Delivery Routes</h1>
+                        <p>Manage delivery paths, monitor route assignments and explore your logistics network.</p>
+                    </div>
+
+                    <button class="btn btn-primary" id="addRouteBtn">
+                        <i class="fa-solid fa-plus"></i> Create Route
+                    </button>
+                </div>
+
+                <!-- ROUTE STATISTICS -->
+
+                <div class="mini-stats-grid" id="routeStats"></div>
+
+                <!-- ROUTE MAP AND ASSIGNMENTS -->
+
+                <div class="routes-layout">
+
+                    <!-- INTERACTIVE MAP -->
+
+                    <div class="content-card route-map-card">
+
+                        <div class="card-header">
+                            <div>
+                                <span class="eyebrow">NETWORK VISUALIZATION</span>
+                                <h3>Delivery Network Map</h3>
+                                <p>Explore route locations and delivery connections.</p>
+                            </div>
+
+                            <span class="live-label">
+                                <span></span> NETWORK VIEW
+                            </span>
+                        </div>
+
+                        <div id="routeMap" class="route-map">
+                            <div class="map-loading">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                                <p>Loading delivery network...</p>
+                            </div>
+                        </div>
+
+                        <div class="map-legend">
+                            <span>
+                                <i class="legend-dot origin"></i>
+                                Origin
+                            </span>
+
+                            <span>
+                                <i class="legend-dot destination"></i>
+                                Destination
+                            </span>
+
+                            <span>
+                                <i class="legend-line"></i>
+                                Selected route
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <!-- ROUTE ASSIGNMENTS -->
+
+                    <div class="content-card route-list-card">
+
+                        <div class="card-header">
+                            <div>
+                                <span class="eyebrow">ROUTE MANAGEMENT</span>
+                                <h3>Route Assignments</h3>
+                                <p>Select a route to explore its journey.</p>
+                            </div>
+                        </div>
+
+                        <div id="routesList"></div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- COURIER MANAGEMENT -->
+
+            <section class="page-section" id="couriers">
+
+                <div class="page-header">
+                    <div>
+                        <span class="eyebrow">DELIVERY PERSONNEL</span>
+                        <h1>Courier Management</h1>
+                        <p>Manage delivery personnel and monitor availability.</p>
+                    </div>
+
+                    <button class="btn btn-primary" id="addCourierBtn">
+                        <i class="fa-solid fa-plus"></i> Add Courier
+                    </button>
+                </div>
+
+                <div class="mini-stats-grid" id="courierStats"></div>
+
+                <div class="courier-grid" id="courierGrid"></div>
+
+            </section>
+
+
+            <!-- DELIVERY TIMELINE -->
+
+            <section class="page-section" id="timeline">
+
+                <div class="page-header">
+                    <div>
+                        <span class="eyebrow">DELIVERY HISTORY</span>
+                        <h1>Delivery Timeline</h1>
+                        <p>Follow every milestone of your shipment journey.</p>
+                    </div>
+                </div>
+
+                <div class="content-card timeline-search-card">
+                    <form id="timelineSearchForm">
+                        <input type="text" id="timelineSearchInput" placeholder="Enter tracking number">
+                        <button class="btn btn-primary" type="submit">
+                            View Timeline <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="content-card timeline-content" id="timelineContent">
+                    <div class="empty-state">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        <h3>Shipment journey awaits</h3>
+                        <p>Search for a tracking ID to view its delivery history.</p>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- NOTIFICATIONS -->
+
+            <section class="page-section" id="notifications">
+
+                <div class="page-header">
+                    <div>
+                        <span class="eyebrow">SYSTEM ACTIVITY</span>
+                        <h1>Notifications</h1>
+                        <p>Stay updated on important shipment activities.</p>
+                    </div>
+
+                    <button class="btn btn-outline" id="markAllRead">
+                        <i class="fa-solid fa-check-double"></i> Mark all as read
+                    </button>
+                </div>
+
+                <div class="notification-filters">
+                    <button class="filter-chip active" data-notification-filter="all">All</button>
+                    <button class="filter-chip" data-notification-filter="unread">Unread</button>
+                </div>
+
+                <div class="notification-list" id="notificationList"></div>
+
+            </section>
+
+
+            <!-- REPORTS -->
+
+            <section class="page-section" id="reports">
+
+                <div class="page-header">
+                    <div>
+                        <span class="eyebrow">BUSINESS INTELLIGENCE</span>
+                        <h1>Reports & Analytics</h1>
+                        <p>Analyze shipment performance and operational efficiency.</p>
+                    </div>
+
+                    <div class="header-actions">
+                        <button class="btn btn-outline" id="exportCSVBtn">
+                            <i class="fa-solid fa-file-csv"></i> Export CSV
+                        </button>
+
+                        <button class="btn btn-primary" id="printReportBtn">
+                            <i class="fa-solid fa-file-pdf"></i> Print Report
+                        </button>
+                    </div>
+                </div>
+
+                <div class="stats-grid" id="reportStats"></div>
+
+                <div class="dashboard-grid">
+
+                    <div class="content-card">
+                        <div class="card-header">
+                            <div>
+                                <h3>Delivery Overview</h3>
+                                <p>Shipment status distribution</p>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="reportStatusChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-header">
+                            <div>
+                                <h3>Courier Performance</h3>
+                                <p>Delivery assignments and performance</p>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="courierChart"></canvas>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <div>
+                            <h3>Operational Summary</h3>
+                            <p>Detailed shipment records</p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>TRACKING ID</th>
+                                    <th>RECIPIENT</th>
+                                    <th>STATUS</th>
+                                    <th>DESTINATION</th>
+                                    <th>DELIVERY DATE</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- ================= MODAL ================= -->
+
+<div class="modal-overlay hidden" id="modalOverlay">
+
+    <div class="modal-container">
+
+        <div class="modal-header">
+            <div>
+                <span class="eyebrow">TRACKPRO OPERATIONS</span>
+                <h2 id="modalTitle">Add New Record</h2>
+            </div>
+
+            <button class="modal-close" id="modalClose">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="modal-body" id="modalBody"></div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= TOAST NOTIFICATION ================= -->
+
+<div class="toast-container" id="toastContainer"></div>
+
+
+<!-- MOBILE SIDEBAR OVERLAY -->
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<!-- Leaflet must load before script.js -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- Existing application logic -->
+<script src="script.js"></script>
+
+</body>
+</html>
